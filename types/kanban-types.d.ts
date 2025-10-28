@@ -24,6 +24,7 @@ export declare interface Board {
   columns: Array<Column>;
   id: string;
   lastEdited?: Date | string;
+  createdDate?: Date | string;
   title: string;
   globalTags?: Array<Tag> | null;
 }
@@ -38,12 +39,17 @@ export declare interface Column {
   cards: Array<Card>;
   id: string;
   title: string;
+  lastEdited?: Date | string;
+  createdDate?: Date | string;
 }
 
 export declare interface Task {
   finished: boolean;
   id?: string;
   name: string;
+  finishedDate?: Date | string;
+  lastEdited?: Date | string;
+  createdDate?: Date | string;
 }
 
 export declare interface Tag {
@@ -63,6 +69,8 @@ export declare interface Card {
   name: string;
   tasks?: Array<Task>;
   tags?: Array<Tag> | null;
+  lastEdited?: Date | string;
+  createdDate?: Date | string;
 }
 
 export declare interface Theme {

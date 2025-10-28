@@ -663,6 +663,9 @@ const mutateCardData = (
     return;
   }
 
+  card.createdDate = card.createdDate || new Date();
+  card.lastEdited = new Date();
+
   mutateCard(card);
   updateColumnProperties(column);
 };
@@ -900,6 +903,8 @@ const updateColumnProperties = (columnObj: Column) => {
     return obj.id === columnObj.id;
   })[0];
 
+  columnObj.createdDate = column.createdDate || new Date();
+  columnObj.lastEdited = new Date();
   // TODO: check if using an index instead of the ID is an issue here
   const columnIndex = boardSaved.columns.indexOf(column);
   boardSaved.columns[columnIndex] = columnObj;
@@ -920,6 +925,7 @@ const updateStorage = () => {
 
   const currentBoardIndex = boards.value.indexOf(currentBoard);
   board.value.lastEdited = new Date();
+  board.value.createdDate = board.value.createdDate || new Date();
   boards.value[currentBoardIndex] = board.value; // Override old board with new one
   store.set("boards", boards.value); // Override all saved boards with new altered array which includes modified current board
   store.save();

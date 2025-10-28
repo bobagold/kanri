@@ -745,6 +745,7 @@ const trelloParse = async (board: string) => {
     columns: columns,
     id: generateUniqueID(),
     lastEdited: new Date().toISOString(),
+    createdDate: new Date().toISOString(),
     title: zodParsed.name,
   };
 
@@ -804,6 +805,7 @@ const importFromGithubProject = async () => {
       columns: [],
       globalTags: [],
       lastEdited: new Date(),
+      createdDate: new Date(),
     };
 
     // Skip the header row

@@ -466,6 +466,7 @@ const createNewBoard = async (title: string, columns?: Column[]) => {
     columns: columns || exampleColumns,
     id: generateUniqueID(),
     lastEdited: new Date(),
+    createdDate: new Date(),
     title: title,
   };
 

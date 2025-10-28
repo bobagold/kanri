@@ -54,17 +54,24 @@ const kanriCardSchema = z.object({
         id: z.string().optional(),
         finished: z.boolean(),
         name: z.string(),
+        finishedDate: z.string().optional().nullable(),
+        lastEdited: z.string().optional(),
+        createdDate: z.string().optional(),
       })
     )
     .optional(),
   dueDate: z.string().optional().nullable(),
   tags: z.array(kanriTagSchema).optional().nullable(),
+  lastEdited: z.string().optional(),
+  createdDate: z.string().optional(),
 });
 
 const kanriColumnSchema = z.object({
   cards: z.array(kanriCardSchema),
   id: z.string(),
   title: z.string(),
+  lastEdited: z.string().optional(),
+  createdDate: z.string().optional(),
 });
 
 const kanriBoardBackgroundSchema = z
@@ -82,6 +89,7 @@ export const kanriBoardSchema = z.object({
   columns: z.array(kanriColumnSchema),
   id: z.string(),
   lastEdited: z.string().optional(),
+  createdDate: z.string().optional(),
   title: z.string(),
 });
 

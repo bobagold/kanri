@@ -358,7 +358,9 @@ limitations under the License.
                         <CheckboxRoot
                           v-model:checked="task.finished"
                           class="bg-elevation-4 bg-elevation-2-hover border-elevation-5 flex size-5 shrink-0 appearance-none items-center justify-center rounded-[4px] border outline-none"
-                          @update:checked="updateCardTasks()"
+                          @update:checked="
+                            updateCardTaskFinished(task.id, task.finished)
+                          "
                         >
                           <CheckboxIndicator
                             class="flex size-full items-center justify-center rounded"
@@ -683,6 +685,9 @@ const createTask = () => {
     finished: false,
     id: generateUniqueID(),
     name: newTaskName.value,
+    createdDate: new Date(),
+    lastEdited: new Date(),
+    finishedDate: null,
   });
   newTaskName.value = "";
   taskAddMode.value = false;
@@ -719,6 +724,7 @@ const updateTask = (index: number) => {
 
   if (tasks.value[index]) {
     tasks.value[index].name = currentlyEditingTaskName.value;
+    tasks.value[index].lastEdited = new Date();
   }
 
   currentlyEditingTaskIndex.value = -1;
@@ -731,6 +737,20 @@ const updateTask = (index: number) => {
 
 const updateCardTasks = () => {
   emit("setCardTasks", columnID.value, props.card?.id, tasks.value);
+};
+
+const updateCardTaskFinished = (
+  taskId: string | undefined,
+  finished: boolean
+) => {
+  const task = tasks.value.find((t) => t.id === taskId);
+  if (task) {
+    task.finished = finished;
+    task.finishedDate = finished ? new Date() : null;
+    task.lastEdited = new Date();
+  }
+
+  updateCardTasks();
 };
 
 const resetDueDate = () => {

@@ -703,16 +703,16 @@ const addCard = () => {
 
   if (newCardName.value == null || !/\S/.test(newCardName.value)) return;
 
+  const card: Card = {
+    id: generateUniqueID(),
+    name: newCardName.value,
+    createdDate: new Date(),
+    lastEdited: new Date(),
+  };
   if (cardAddModeAddToTopOfColumn.value) {
-    cards.value = [
-      { id: generateUniqueID(), name: newCardName.value },
-      ...cards.value,
-    ];
+    cards.value = [card, ...cards.value];
   } else {
-    cards.value[cards.value.length] = {
-      id: generateUniqueID(),
-      name: newCardName.value,
-    };
+    cards.value[cards.value.length] = card;
     scrollCardIntoView();
   }
 
@@ -730,6 +730,8 @@ const duplicateCard = (cardId: string | undefined) => {
   const cardDuplicate = JSON.parse(JSON.stringify(cards.value[index]));
   cardDuplicate.id = generateUniqueID();
   cardDuplicate.name = `${cardDuplicate.name} - ${t("general.copyNoun")}`;
+  cardDuplicate.createdDate = new Date();
+  cardDuplicate.lastEdited = new Date();
 
   cards.value.splice(index + 1, 0, cardDuplicate);
 
